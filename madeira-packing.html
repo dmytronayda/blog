@@ -19,7 +19,7 @@ nav-menu: false
   .pack .bar { height: 8px; background: var(--chip); border-radius: 999px; overflow: hidden; margin-top: 6px; }
   .pack .bar > span { display: block; height: 100%; background: var(--ok); width: 0; transition: width .2s ease; }
   .pack .quicknav { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .pack .quicknav a { flex: 1 0 auto; text-align: center; font-size: 0.8rem; color: var(--ink); text-decoration: none; background: var(--chip); border-radius: 999px; padding: 6px 10px; white-space: nowrap; }
+  .pack .quicknav a { flex: 1 0 auto; text-align: center; font-size: 0.8rem; color: var(--ink); text-decoration: none; border-bottom: 0; background: var(--chip); border-radius: 999px; padding: 6px 10px; white-space: nowrap; }
   .pack .quicknav a b { color: var(--ok); font-weight: 600; }
   .pack .toggle-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
   .pack .toggle-row input { width: 18px; height: 18px; accent-color: var(--ok); flex: 0 0 auto; }
@@ -39,12 +39,17 @@ nav-menu: false
   .pack li:first-child { border-top: 0; }
   .pack li.done { background: var(--chip); }
   .pack ul.hide-done li.done { display: none; }
-  .pack label { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; min-height: 48px; cursor: pointer; }
-  .pack input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ok); flex: 0 0 auto; }
+  /* the site's contact-form CSS styles bare <label> (uppercase, bold, letter-spaced) and bare
+     input[type=checkbox] (opacity:0, to show a fake checkbox via ::before on a sibling label) —
+     both selectors match this markup too, so every property they set has to be reset explicitly */
+  .pack label { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; min-height: 48px; cursor: pointer;
+    text-transform: none; letter-spacing: 0.025em; font-size: 1rem; font-weight: 300; color: var(--ink); }
+  .pack input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ok); flex: 0 0 auto;
+    opacity: 1; display: inline-block; float: none; z-index: auto; -webkit-appearance: checkbox; appearance: checkbox; }
   .pack .txt { font-size: 1rem; }
   .pack .txt small { display: block; color: var(--muted); font-size: 0.85rem; }
   .pack .done .txt { color: var(--muted); text-decoration: line-through; }
-  .pack .reset { margin-top: 24px; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 0.9rem; min-height: 44px; width: 100%; }
+  .pack .reset { margin-top: 24px; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 0.9rem; min-height: 44px; height: auto; line-height: 1.4; width: 100%; display: block; box-shadow: none; text-transform: none; letter-spacing: 0.025em; font-weight: 300; }
   .pack .note { color: var(--muted); font-size: 0.85rem; margin-top: 18px; }
   .pack :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .pack .bar > span { transition: none; } }
