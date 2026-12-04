@@ -127,12 +127,11 @@ nav-menu: false
       hint: "Без цього не йдемо.",
       items: [
         { id: "passport", name: "Закордонний паспорт або ID-карта", icon: "passport" },
-        { id: "cash", name: "Готівка, євро", icon: "euro", note: "Десь 200 євро готівкою — на трансфери та дрібні витрати, бо карткою платять не всюди." },
+        { id: "cash", name: "Готівка, євро", icon: "euro", note: "Десь 100 євро готівкою — на дрібні витрати, бо карткою платять не всюди." },
         { id: "phone", name: "Мобільний телефон", icon: "iphone" },
         { id: "charger", name: "Зарядний пристрій" },
         { id: "backpack", name: "Рюкзак 25–30 л з поясним ременем", img: "/assets/images/madeira-packing/backpack.jpg", note: "Примірка обов'язкова. Рюкзак має сидіти на стегнах, а не на плечах. Приклад: Osprey Sirrus 24, 24 л, ~1,2 кг." },
         { id: "poncho", name: "Дощовик-пончо на себе", img: "/assets/images/madeira-packing/poncho.jpg", note: "Закриває тебе разом із рюкзаком. Приклад: пончо Decathlon Forclaz з накидкою на рюкзак. Або дощова куртка FROGG TOGGS Ultra-Lite2." },
-        { id: "raincover", name: "Дощовик на рюкзак (рейнкавер)", img: "/assets/images/madeira-packing/raincover.jpg", note: "Потрібен, якщо дощовик звичайний, без накидки на рюкзак. Приклад: рейнкавер Decathlon Forclaz на 25–30 л." },
         { id: "shoes", name: "Кросівки для трейлу або хайкінгові (1 пара)", img: "/assets/images/madeira-packing/shoes.jpg", note: "Розноси за місяць до походу. Найкраще приміряти в магазині.", options: ["Merrell Agility Peak 5 (є в мене)", "Salewa Wildfire 2 Schuh Herren (є в мене)", "Columbia", "Salomon", "Scarpa", "La Sportiva", "Hoka (м'яка підошва)"] },
         { id: "sandals", name: "Сандалі / легкі кросівки на заміну", img: "/assets/images/madeira-packing/sandals.jpg", note: "Приклад: Teva Hurricane XLT 2, з липучками і захистом пальців. Або кросівки, які вже маєш." },
         { id: "cap", name: "Кепка / панамка" },
@@ -148,7 +147,9 @@ nav-menu: false
       hint: "Орієнтуйся на погоду.",
       items: [
         { id: "powerbank", name: "Павербанк" },
-        { id: "headlamp", name: "Налобний ліхтарик", note: "Для раннього виходу о 5:00. Приклад: Petzl Actik Core, 600–625 люменів, перезаряджається." },
+        { id: "headlamp", name: "Налобний ліхтарик" },
+        { id: "raincover", name: "Дощовик на рюкзак (рейнкавер)", img: "/assets/images/madeira-packing/raincover.jpg", note: "Потрібен, якщо дощовик звичайний, без накидки на рюкзак. Приклад: рейнкавер Decathlon Forclaz на 25–30 л." },
+        { id: "bottle", name: "Пляшка для води" },
         { id: "shower-slides", name: "Гумові тапки для душу" },
         { id: "windbreaker", name: "Вітровка / легка вітрозахисна кофта" },
         { id: "longsleeve", name: "Легка сорочка з довгим рукавом / лонгслів" },
@@ -157,12 +158,11 @@ nav-menu: false
         { id: "fleece", name: "Тепла легка фліска" },
         { id: "tshirts", name: "2–3 швидковисихаючі футболки" },
         { id: "underwear", name: "2–3 пари білизни" },
-        { id: "sleepwear", name: "1–2 спортивні бра, піжама або речі для сну" },
+        { id: "sleepwear", name: "Піжама або речі для сну" },
         { id: "towel", name: "Рушник швидковисихаючий", img: "/assets/images/madeira-packing/towel.jpg", note: "Приклад: рушник з мікрофібри, Decathlon." },
         { id: "sleepmask", name: "Маска для сну" },
         { id: "deodorant", name: "Гігієнічний дезодорант" },
         { id: "brush", name: "Щітка, резинка для волосся" },
-        { id: "swimsuit", name: "Купальник" },
         { id: "sunglasses", name: "Сонцезахисні окуляри" },
         { id: "lipbalm", name: "Бальзам для губ" }
       ]
@@ -172,7 +172,7 @@ nav-menu: false
       title: "Необов'язкове",
       hint: "Можна купити на місці або пропустити.",
       items: [
-        { id: "bottle", name: "Пляшка для води" },
+        { id: "swimsuit", name: "Купальник" },
         { id: "carabiners", name: "1–2 карабіни, щоб чіпляти речі" },
         { id: "wipes", name: "Серветки" },
         { id: "bumbag", name: "Бананка" },
