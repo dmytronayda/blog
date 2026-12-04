@@ -46,7 +46,10 @@ nav-menu: false
     text-transform: none; letter-spacing: 0.025em; font-size: 1rem; font-weight: 300; color: var(--ink); }
   .pack input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ok); flex: 0 0 auto;
     opacity: 1; display: inline-block; float: none; z-index: auto; -webkit-appearance: checkbox; appearance: checkbox; }
-  .pack .txt { font-size: 1rem; }
+  .pack .txt { font-size: 1rem; flex: 1; min-width: 0; }
+  .pack .thumb { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 10px; background: var(--chip); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .pack .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pack .thumb svg { width: 48px; height: 48px; }
   .pack .txt small { display: block; color: var(--muted); font-size: 0.85rem; }
   .pack .done .txt { color: var(--muted); text-decoration: line-through; }
   .pack .reset { margin-top: 24px; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 0.9rem; min-height: 44px; height: auto; line-height: 1.4; width: 100%; display: block; box-shadow: none; text-transform: none; letter-spacing: 0.025em; font-weight: 300; }
@@ -90,6 +93,8 @@ nav-menu: false
             <small v-if="item.note">[[ item.note ]]</small>
             <small v-if="item.options">Варіанти: [[ item.options.join(' · ') ]]</small>
           </span>
+          <div class="thumb" v-if="item.img"><img :src="item.img" :alt="item.name"></div>
+          <div class="thumb" v-else-if="item.icon" v-html="iconSvg(item.icon)"></div>
         </label>
       </li>
     </ul>
@@ -109,23 +114,29 @@ nav-menu: false
 (function () {
   var KEY = "madeira-packing-v1";
 
+  var ICON = {
+    passport: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="3" fill="#1d3a6e"/><circle cx="24" cy="20" r="6" fill="none" stroke="#f5c400" stroke-width="2"/><path d="M16 33h16M16 37h10" stroke="#f5c400" stroke-width="2" stroke-linecap="round"/></svg>',
+    euro: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="3" fill="#2e8b57"/><circle cx="24" cy="24" r="7" fill="none" stroke="#fff" stroke-width="2.5"/><text x="24" y="28.5" font-size="11" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">€</text></svg>',
+    iphone: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5" fill="#2b2f2d"/><rect x="16" y="9" width="16" height="28" rx="2" fill="#8fd3c9"/><rect x="21" y="6" width="6" height="1.6" rx=".8" fill="#555"/></svg>'
+  };
+
   var GROUPS = [
     {
       id: "required",
       title: "Обов'язкове",
       hint: "Без цього не йдемо.",
       items: [
-        { id: "passport", name: "Закордонний паспорт або ID-карта" },
-        { id: "cash", name: "Готівка, євро", note: "Десь 200 євро готівкою — на трансфери та дрібні витрати, бо карткою платять не всюди." },
-        { id: "phone", name: "Мобільний телефон" },
+        { id: "passport", name: "Закордонний паспорт або ID-карта", icon: "passport" },
+        { id: "cash", name: "Готівка, євро", icon: "euro", note: "Десь 200 євро готівкою — на трансфери та дрібні витрати, бо карткою платять не всюди." },
+        { id: "phone", name: "Мобільний телефон", icon: "iphone" },
         { id: "charger", name: "Зарядний пристрій" },
-        { id: "backpack", name: "Рюкзак 25–30 л з поясним ременем", note: "Примірка обов'язкова. Рюкзак має сидіти на стегнах, а не на плечах. Приклад: Osprey Sirrus 24, 24 л, ~1,2 кг." },
-        { id: "poncho", name: "Дощовик-пончо на себе", note: "Закриває тебе разом із рюкзаком. Приклад: пончо Decathlon Forclaz з накидкою на рюкзак. Або дощова куртка FROGG TOGGS Ultra-Lite2." },
-        { id: "raincover", name: "Дощовик на рюкзак (рейнкавер)", note: "Потрібен, якщо дощовик звичайний, без накидки на рюкзак. Приклад: рейнкавер Decathlon Forclaz на 25–30 л." },
-        { id: "shoes", name: "Кросівки для трейлу або хайкінгові (1 пара)", note: "Розноси за місяць до походу. Найкраще приміряти в магазині.", options: ["Merrell Agility Peak 5 (є в мене)", "Salewa Wildfire 2 Schuh Herren (є в мене)", "Columbia", "Salomon", "Scarpa", "La Sportiva", "Hoka (м'яка підошва)"] },
-        { id: "sandals", name: "Сандалі / легкі кросівки на заміну", note: "Приклад: Teva Hurricane XLT 2, з липучками і захистом пальців. Або кросівки, які вже маєш." },
+        { id: "backpack", name: "Рюкзак 25–30 л з поясним ременем", img: "/assets/images/madeira-packing/backpack.jpg", note: "Примірка обов'язкова. Рюкзак має сидіти на стегнах, а не на плечах. Приклад: Osprey Sirrus 24, 24 л, ~1,2 кг." },
+        { id: "poncho", name: "Дощовик-пончо на себе", img: "/assets/images/madeira-packing/poncho.jpg", note: "Закриває тебе разом із рюкзаком. Приклад: пончо Decathlon Forclaz з накидкою на рюкзак. Або дощова куртка FROGG TOGGS Ultra-Lite2." },
+        { id: "raincover", name: "Дощовик на рюкзак (рейнкавер)", img: "/assets/images/madeira-packing/raincover.jpg", note: "Потрібен, якщо дощовик звичайний, без накидки на рюкзак. Приклад: рейнкавер Decathlon Forclaz на 25–30 л." },
+        { id: "shoes", name: "Кросівки для трейлу або хайкінгові (1 пара)", img: "/assets/images/madeira-packing/shoes.jpg", note: "Розноси за місяць до походу. Найкраще приміряти в магазині.", options: ["Merrell Agility Peak 5 (є в мене)", "Salewa Wildfire 2 Schuh Herren (є в мене)", "Columbia", "Salomon", "Scarpa", "La Sportiva", "Hoka (м'яка підошва)"] },
+        { id: "sandals", name: "Сандалі / легкі кросівки на заміну", img: "/assets/images/madeira-packing/sandals.jpg", note: "Приклад: Teva Hurricane XLT 2, з липучками і захистом пальців. Або кросівки, які вже маєш." },
         { id: "cap", name: "Кепка / панамка" },
-        { id: "socks", name: "2–3 пари трекінгових шкарпеток", note: "Не бавовняні — вона тримає вологу і спричиняє мозолі. Приклад: Smartwool Hike Light Cushion Crew, мериносова вовна." },
+        { id: "socks", name: "2–3 пари трекінгових шкарпеток", img: "/assets/images/madeira-packing/socks.jpg", note: "Не бавовняні — вона тримає вологу і спричиняє мозолі. Приклад: Smartwool Hike Light Cushion Crew, мериносова вовна." },
         { id: "spf", name: "Сонцезахисний крем SPF 50+" },
         { id: "firstaid", name: "Особиста аптечка", note: "Ліки з рецептом бери з собою." },
         { id: "earplugs", name: "Беруші", note: "Приклад: Ohropax Good Night, 8 силіконових беруш для сну." }
@@ -147,7 +158,7 @@ nav-menu: false
         { id: "tshirts", name: "2–3 швидковисихаючі футболки" },
         { id: "underwear", name: "2–3 пари білизни" },
         { id: "sleepwear", name: "1–2 спортивні бра, піжама або речі для сну" },
-        { id: "towel", name: "Рушник швидковисихаючий", note: "Приклад: рушник з мікрофібри, Decathlon." },
+        { id: "towel", name: "Рушник швидковисихаючий", img: "/assets/images/madeira-packing/towel.jpg", note: "Приклад: рушник з мікрофібри, Decathlon." },
         { id: "sleepmask", name: "Маска для сну" },
         { id: "deodorant", name: "Гігієнічний дезодорант" },
         { id: "brush", name: "Щітка, резинка для волосся" },
@@ -173,7 +184,7 @@ nav-menu: false
         { id: "insect", name: "Засоби від комах" },
         { id: "laundry", name: "Засіб для прання одягу / мило" },
         { id: "bags", name: "Пакети для брудного одягу / сміття" },
-        { id: "electrolytes", name: "Електроліти", note: "Бери при спеці або сильному потовиділенні. Приклад: Hydria Performi." }
+        { id: "electrolytes", name: "Електроліти", img: "/assets/images/madeira-packing/electrolytes.jpg", note: "Бери при спеці або сильному потовиділенні. Приклад: Hydria Performi." }
       ]
     }
   ];
@@ -218,6 +229,7 @@ nav-menu: false
       },
       save: function () { store(this.checked); },
       saveHide: function () { storeHide(this.hideDone); },
+      iconSvg: function (name) { return ICON[name] || ""; },
       resetAll: function () {
         if (window.confirm("Скинути всі відмітки?")) {
           this.checked = {};
