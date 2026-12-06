@@ -210,6 +210,62 @@ nav-menu: false
     }
   ];
 
+  var PDFMAKE_URLS = [
+    "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"
+  ];
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error("Не вдалося завантажити " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function ensurePdfMake() {
+    if (window.pdfMake && window.pdfMake.vfs) return Promise.resolve();
+    return loadScript(PDFMAKE_URLS[0]).then(function () { return loadScript(PDFMAKE_URLS[1]); });
+  }
+  function buildPdfDoc(groups) {
+    var content = [
+      { text: "Що взяти з собою — Мадейра 2027", style: "h1" },
+      { text: "9–16 лютого 2027. Чек-лист речей для походу.", style: "lede" }
+    ];
+    groups.forEach(function (g) {
+      content.push({ text: g.title, style: "h2" });
+      g.items.forEach(function (item) {
+        var sub = item.note || "";
+        if (item.options && item.options.length) {
+          sub = (sub ? sub + " " : "") + "Варіанти: " + item.options.join(" · ");
+        }
+        var stack = [{ text: item.name, style: "itemName" }];
+        if (sub) stack.push({ text: sub, style: "itemNote" });
+        content.push({
+          columns: [
+            { width: 11, stack: [{ canvas: [{ type: "rect", x: 1, y: 2, w: 9, h: 9, lineWidth: 1, lineColor: "#111111" }] }] },
+            { width: "*", stack: stack }
+          ],
+          columnGap: 6,
+          margin: [0, 0, 0, 3]
+        });
+      });
+    });
+    return {
+      pageSize: "A4",
+      pageMargins: [36, 36, 36, 36],
+      defaultStyle: { font: "Roboto", fontSize: 9, color: "#111111", lineHeight: 1.15 },
+      content: content,
+      styles: {
+        h1: { fontSize: 15, bold: true, margin: [0, 0, 0, 2] },
+        lede: { fontSize: 8.5, color: "#555555", margin: [0, 0, 0, 8] },
+        h2: { fontSize: 11.5, bold: true, margin: [0, 10, 0, 4] },
+        itemName: { fontSize: 9 },
+        itemNote: { fontSize: 7.5, color: "#555555", margin: [0, 1, 0, 0] }
+      }
+    };
+  }
+
   var HIDE_KEY = "madeira-hide-done-v1";
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
@@ -257,7 +313,24 @@ nav-menu: false
           store({});
         }
       },
-      printPDF: function () { window.print(); }
+      printPDF: function (e) {
+        var btn = e.currentTarget;
+        var originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Генерую PDF…";
+        ensurePdfMake()
+          .then(function () {
+            pdfMake.createPdf(buildPdfDoc(GROUPS)).download("madeira-packing.pdf");
+          })
+          .catch(function (err) {
+            window.alert("Не вдалося згенерувати PDF. Спробуй ще раз.");
+            console.error(err);
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          });
+      }
     },
     mounted: function () {
       // print always shows the full list with blank checkboxes and the tips expanded,
