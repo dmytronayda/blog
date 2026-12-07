@@ -1,0 +1,355 @@
+---
+layout: madeira
+title: "Get Ready for a Hike with Dima"
+description: "A universal gear checklist for day hikes and multi-day treks — adapt it to your route and download a PDF to print."
+image: assets/images/madeira-packing/backpack.jpg
+permalink: /get-ready-for-hike-en/
+nav-menu: false
+lang: en
+---
+
+<!-- English version of /get-ready-for-hike/ — kept in content-sync with it.
+     Deliberately NOT a real post (no _posts/ front matter / date), same as the
+     Ukrainian original being the canonical post: this is the direct-link
+     companion page so it doesn't duplicate as a second homepage tile. -->
+
+<style>
+  .pack {
+    /* same palette as the rest of the site, so this reads as the same page */
+    --ink:#ffffff; --muted:rgba(244,244,255,0.55); --line:rgba(212,212,255,0.1);
+    --brand:#9bf1ff; --accent:#ec8d81; --ok:#87c5a4; --card:#2a2f4a; --chip:rgba(255,255,255,0.06);
+    max-width: 640px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px)); color: var(--ink); font-family: 'Source Sans Pro', Helvetica, sans-serif; font-weight: 300; letter-spacing: 0.025em; line-height: 1.75; box-sizing: border-box; }
+  .pack * { box-sizing: border-box; }
+  .pack .lang-switch { display: flex; gap: 6px; justify-content: flex-end; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 10px; }
+  .pack .lang-switch a { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; background: var(--chip); }
+  .pack .lang-switch a.lang-current { color: var(--ink); background: rgba(155,241,255,0.18); font-weight: 600; }
+  .pack h1 { font-size: 1.6rem; font-weight: 600; margin: 4px 0 6px; color: var(--brand); }
+  .pack .lede { color: var(--muted); margin: 0 0 14px; font-size: 0.97rem; }
+  .pack .print-btn { margin-top: 10px; background: none; border: 1px solid var(--brand); color: var(--brand); border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 0.9rem; min-height: 44px; width: 100%; display: block; cursor: pointer; }
+  .pack .progress { position: sticky; top: 0; z-index: 2; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 8px 0 16px; }
+  .pack .bar { height: 8px; background: var(--chip); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .pack .bar > span { display: block; height: 100%; background: var(--ok); width: 0; transition: width .2s ease; }
+  .pack .quicknav { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .pack .quicknav a { flex: 1 0 auto; text-align: center; font-size: 0.8rem; color: var(--ink); text-decoration: none; border-bottom: 0; background: var(--chip); border-radius: 999px; padding: 6px 10px; white-space: nowrap; }
+  .pack .quicknav a b { color: var(--ok); font-weight: 600; }
+  .pack .toggle-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+  .pack .toggle-row input { width: 18px; height: 18px; accent-color: var(--ok); flex: 0 0 auto; }
+  .pack details.tips { margin: 0 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .pack details.tips summary { cursor: pointer; font-weight: 600; padding: 12px 14px; list-style: none; }
+  .pack details.tips summary::-webkit-details-marker { display: none; }
+  .pack details.tips summary::after { content: "▾"; float: right; color: var(--muted); }
+  .pack details.tips[open] summary::after { content: "▴"; }
+  .pack details.tips .rules { display: grid; gap: 8px; margin: 0; padding: 0 14px 14px; }
+  .pack .rule { background: var(--chip); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; }
+  .pack .rule b { color: var(--ink); }
+  .pack h2 { font-size: 1.15rem; font-weight: 600; margin: 26px 0 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; scroll-margin-top: 130px; }
+  .pack h2 small { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+  .pack .hint { color: var(--muted); font-size: 0.88rem; margin: 0 0 8px; }
+  .pack ul { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .pack li { border-top: 1px solid var(--line); }
+  .pack li:first-child { border-top: 0; }
+  .pack li.done { background: var(--chip); }
+  .pack ul.hide-done li.done { display: none; }
+  /* the site's contact-form CSS styles bare <label> (uppercase, bold, letter-spaced) and bare
+     input[type=checkbox] (opacity:0, to show a fake checkbox via ::before on a sibling label) —
+     both selectors match this markup too, so every property they set has to be reset explicitly */
+  .pack label { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; min-height: 48px; cursor: pointer;
+    text-transform: none; letter-spacing: 0.025em; font-size: 1rem; font-weight: 300; color: var(--ink); }
+  .pack input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ok); flex: 0 0 auto;
+    opacity: 1; display: inline-block; float: none; z-index: auto; -webkit-appearance: checkbox; appearance: checkbox; }
+  .pack .txt { font-size: 1rem; flex: 1; min-width: 0; }
+  .pack .thumb { width: 64px; height: 64px; flex: 0 0 64px; border-radius: 10px; background: var(--chip); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .pack .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pack .thumb svg { width: 48px; height: 48px; }
+  .pack .txt small { display: block; color: var(--muted); font-size: 0.85rem; }
+  .pack .done .txt { color: var(--muted); text-decoration: line-through; }
+  .pack .reset { margin-top: 24px; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 0.9rem; min-height: 44px; height: auto; line-height: 1.4; width: 100%; display: block; box-shadow: none; text-transform: none; letter-spacing: 0.025em; font-weight: 300; }
+  .pack .note { color: var(--muted); font-size: 0.85rem; margin-top: 18px; }
+  .pack :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .pack .bar > span { transition: none; } }
+
+  /* print fallback (manual Ctrl+P) — the button below generates a proper PDF directly */
+  @media print {
+    @page { margin: 1.5cm; }
+    #header, #menu, #contact, #footer { display: none !important; }
+    body { background: #fff !important; }
+    .pack {
+      --ink:#111111; --muted:#444444; --line:#cccccc; --brand:#111111; --accent:#111111; --ok:#111111; --card:#ffffff; --chip:#f2f2f2;
+      max-width: 100%; padding: 0;
+    }
+    .pack .progress, .pack .print-btn, .pack .reset, .pack .lang-switch { display: none !important; }
+    .pack .thumb { display: none !important; }
+    .pack li.done { background: #fff !important; }
+    .pack .done .txt { color: var(--ink) !important; text-decoration: none !important; }
+    .pack input[type="checkbox"] { display: none; }
+    .pack label::before { content: ""; display: inline-block; width: 16px; height: 16px; border: 1.5px solid #111; border-radius: 3px; flex: 0 0 auto; }
+    .pack ul, .pack li { break-inside: avoid; }
+    .pack h2 { break-after: avoid; }
+  }
+</style>
+
+<div id="hike-prep-en" class="pack">
+
+  <div class="lang-switch">
+    <a href="/get-ready-for-hike/" class="lang-link">UA</a>
+    <a href="/get-ready-for-hike-en/" class="lang-link lang-current">EN</a>
+  </div>
+
+  <h1>Get ready for a hike with Dima</h1>
+  <p class="lede">A universal gear checklist for day hikes and multi-day treks. Adapt it to your specific route, season, and forecast — details for each hike will be in a separate announcement.</p>
+
+  <button class="print-btn" type="button" @click="printPDF">🖨️ Download PDF to print</button>
+
+  <div class="progress">
+    <div><b>[[ done ]]</b> of [[ total ]] packed</div>
+    <div class="bar"><span :style="{ width: pct + '%' }"></span></div>
+    <div class="quicknav">
+      <a v-for="group in groups" :key="'nav-' + group.id" :href="'#' + group.id">[[ group.title ]] <b>[[ doneIn(group) ]]/[[ group.items.length ]]</b></a>
+    </div>
+    <label class="toggle-row"><input type="checkbox" v-model="hideDone" @change="saveHide"> Show only what's left</label>
+  </div>
+
+  <details class="tips">
+    <summary>Tips before packing</summary>
+    <div class="rules">
+      <div class="rule"><b>Weight.</b> Your backpack should weigh roughly 10% of your body weight. If you're unsure what to bring, weigh the options and take the lighter one.</div>
+      <div class="rule"><b>Travel bottles.</b> If flying — pack toiletries and creams in travel bottles of 100 ml or less; larger containers won't pass airport security control.</div>
+      <div class="rule"><b>Dry bag.</b> Better to keep things in zip bags or a dry bag so they don't get wet in the rain.</div>
+    </div>
+  </details>
+
+  <template v-for="group in groups" :key="group.id">
+    <h2 :id="group.id">[[ group.title ]] <small>[[ doneIn(group) ]] / [[ group.items.length ]]</small></h2>
+    <p class="hint">[[ group.hint ]]</p>
+    <ul :class="{ 'hide-done': hideDone }">
+      <li v-for="item in group.items" :key="item.id" :class="{ done: checked[item.id] }">
+        <label>
+          <input type="checkbox" v-model="checked[item.id]" @change="save">
+          <span class="txt">
+            [[ item.name ]]
+            <small v-if="item.note">[[ item.note ]]</small>
+          </span>
+          <div class="thumb" v-if="item.icon" v-html="iconSvg(item.icon)"></div>
+        </label>
+      </li>
+    </ul>
+  </template>
+
+  <button class="reset" type="button" @click="resetAll">Reset checkmarks</button>
+
+  <p class="note">
+    This checklist is a general guide — adapt it to your specific hike, duration, and forecast.
+    Checkmarks are saved only in this browser.
+  </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.global.prod.js"></script>
+<script>
+(function () {
+  var KEY = "hike-prep-checklist-en-v1";
+
+  var ICON = {
+    passport: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="5" width="28" height="38" rx="3" fill="#1d3a6e"/><circle cx="24" cy="20" r="6" fill="none" stroke="#f5c400" stroke-width="2"/><path d="M16 33h16M16 37h10" stroke="#f5c400" stroke-width="2" stroke-linecap="round"/></svg>',
+    euro: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="24" rx="3" fill="#2e8b57"/><circle cx="24" cy="24" r="7" fill="none" stroke="#fff" stroke-width="2.5"/><text x="24" y="28.5" font-size="11" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">€</text></svg>',
+    iphone: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5" fill="#2b2f2d"/><rect x="16" y="9" width="16" height="28" rx="2" fill="#8fd3c9"/><rect x="21" y="6" width="6" height="1.6" rx=".8" fill="#555"/></svg>'
+  };
+
+  var GROUPS = [
+    {
+      id: "required",
+      title: "Required",
+      hint: "Without this, better not to go at all.",
+      items: [
+        { id: "passport", name: "ID — passport or ID card", icon: "passport" },
+        { id: "cash", name: "Cash", icon: "euro", note: "Some local currency in cash — for small expenses, since cards aren't accepted everywhere." },
+        { id: "phone", name: "Mobile phone", icon: "iphone" },
+        { id: "charger", name: "Charger / power bank" },
+        { id: "backpack", name: "20–30 L backpack with a hip belt", note: "The backpack should sit on your hips, not your shoulders. Try it on in advance." },
+        { id: "shoes", name: "Broken-in hiking shoes", note: "Break them in a few weeks before the hike. Don't bring new shoes." },
+        { id: "socks", name: "Trekking socks (not cotton)", note: "Cotton holds moisture and causes blisters." },
+        { id: "spf", name: "Sunscreen" },
+        { id: "headwear", name: "Cap, sun hat, or beanie — depending on the season" },
+        { id: "water", name: "Water — bottle or hydration bladder", note: "Bring enough for the whole route, check with the organizer." },
+        { id: "snacks", name: "Snacks / energy bars" },
+        { id: "firstaid", name: "Personal first-aid kit", note: "Bring prescription medication with you." },
+        { id: "raincoat", name: "Rain jacket or windbreaker", note: "Check the weather forecast for your route in advance." }
+      ]
+    },
+    {
+      id: "recommended",
+      title: "Recommended",
+      hint: "Depends on the route, season, and forecast.",
+      items: [
+        { id: "poles", name: "Trekking poles" },
+        { id: "headlamp", name: "Headlamp", note: "If starting or finishing in the dark." },
+        { id: "raincover", name: "Backpack rain cover" },
+        { id: "thermal", name: "Thermal layer or warm fleece", note: "For cold weather or altitude." },
+        { id: "extrasocks", name: "Spare socks and a t-shirt" },
+        { id: "earplugs", name: "Earplugs and a sleep mask", note: "If sharing a room as a group overnight." },
+        { id: "towel", name: "Quick-dry towel" },
+        { id: "electrolytes", name: "Electrolytes or salt tablets" },
+        { id: "map", name: "Offline map or GPS route track" },
+        { id: "insurance", name: "Travel insurance", note: "Check that the policy covers hiking." },
+        { id: "trashbag", name: "Trash bag / bag for dirty clothes" }
+      ]
+    },
+    {
+      id: "optional",
+      title: "Optional",
+      hint: "Can be bought locally or skipped.",
+      items: [
+        { id: "carabiners", name: "Carabiners for your backpack" },
+        { id: "wipes", name: "Wet wipes" },
+        { id: "bumbag", name: "Fanny pack or chest bag" },
+        { id: "insect", name: "Insect repellent" },
+        { id: "sunglasses", name: "Sunglasses" },
+        { id: "lipbalm", name: "Lip balm" },
+        { id: "notebook", name: "Notebook and pen" },
+        { id: "buff", name: "Buff or light scarf" },
+        { id: "sweatband", name: "Sweatband" }
+      ]
+    }
+  ];
+
+  var PDFMAKE_URLS = [
+    "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"
+  ];
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error("Failed to load " + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function ensurePdfMake() {
+    if (window.pdfMake && window.pdfMake.vfs) return Promise.resolve();
+    return loadScript(PDFMAKE_URLS[0]).then(function () { return loadScript(PDFMAKE_URLS[1]); });
+  }
+  function buildPdfDoc(groups) {
+    var content = [
+      { text: "Get Ready for a Hike with Dima", style: "h1" },
+      { text: "A universal gear checklist for the hike.", style: "lede" }
+    ];
+    groups.forEach(function (g) {
+      content.push({ text: g.title, style: "h2" });
+      g.items.forEach(function (item) {
+        var sub = item.note || "";
+        if (item.options && item.options.length) {
+          sub = (sub ? sub + " " : "") + "Options: " + item.options.join(" · ");
+        }
+        var stack = [{ text: item.name, style: "itemName" }];
+        if (sub) stack.push({ text: sub, style: "itemNote" });
+        content.push({
+          columns: [
+            { width: 11, stack: [{ canvas: [{ type: "rect", x: 1, y: 2, w: 9, h: 9, lineWidth: 1, lineColor: "#111111" }] }] },
+            { width: "*", stack: stack }
+          ],
+          columnGap: 6,
+          margin: [0, 0, 0, 3]
+        });
+      });
+    });
+    return {
+      pageSize: "A4",
+      pageMargins: [36, 36, 36, 36],
+      defaultStyle: { font: "Roboto", fontSize: 9, color: "#111111", lineHeight: 1.15 },
+      content: content,
+      styles: {
+        h1: { fontSize: 15, bold: true, margin: [0, 0, 0, 2] },
+        lede: { fontSize: 8.5, color: "#555555", margin: [0, 0, 0, 8] },
+        h2: { fontSize: 11.5, bold: true, margin: [0, 10, 0, 4] },
+        itemName: { fontSize: 9 },
+        itemNote: { fontSize: 7.5, color: "#555555", margin: [0, 1, 0, 0] }
+      }
+    };
+  }
+
+  var HIDE_KEY = "hike-prep-hide-done-en-v1";
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+  function store(obj) {
+    try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch (e) { /* private mode: ignore */ }
+  }
+  function loadHide() {
+    try { return localStorage.getItem(HIDE_KEY) === "1"; } catch (e) { return false; }
+  }
+  function storeHide(v) {
+    try { localStorage.setItem(HIDE_KEY, v ? "1" : "0"); } catch (e) { /* private mode: ignore */ }
+  }
+
+  Vue.createApp({
+    delimiters: ["[[", "]]"],
+    data: function () {
+      return { groups: GROUPS, checked: load(), hideDone: loadHide() };
+    },
+    computed: {
+      total: function () {
+        return GROUPS.reduce(function (n, g) { return n + g.items.length; }, 0);
+      },
+      done: function () {
+        var c = this.checked;
+        return GROUPS.reduce(function (n, g) {
+          return n + g.items.filter(function (i) { return !!c[i.id]; }).length;
+        }, 0);
+      },
+      pct: function () {
+        return this.total ? Math.round((this.done / this.total) * 100) : 0;
+      }
+    },
+    methods: {
+      doneIn: function (group) {
+        var c = this.checked;
+        return group.items.filter(function (i) { return !!c[i.id]; }).length;
+      },
+      save: function () { store(this.checked); },
+      saveHide: function () { storeHide(this.hideDone); },
+      iconSvg: function (name) { return ICON[name] || ""; },
+      resetAll: function () {
+        if (window.confirm("Reset all checkmarks?")) {
+          this.checked = {};
+          store({});
+        }
+      },
+      printPDF: function (e) {
+        var btn = e.currentTarget;
+        var originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Generating PDF…";
+        ensurePdfMake()
+          .then(function () {
+            pdfMake.createPdf(buildPdfDoc(GROUPS)).download("hike-prep-checklist-en.pdf");
+          })
+          .catch(function (err) {
+            window.alert("Could not generate the PDF. Please try again.");
+            console.error(err);
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          });
+      }
+    },
+    mounted: function () {
+      // print always shows the full list with blank checkboxes and the tips expanded,
+      // regardless of the on-screen filter — restored once the print dialog closes
+      var vm = this;
+      var tipsEl = document.querySelector("#hike-prep-en .tips");
+      var savedHideDone, savedTipsOpen;
+      window.addEventListener("beforeprint", function () {
+        savedHideDone = vm.hideDone;
+        vm.hideDone = false;
+        if (tipsEl) { savedTipsOpen = tipsEl.open; tipsEl.open = true; }
+      });
+      window.addEventListener("afterprint", function () {
+        vm.hideDone = savedHideDone;
+        if (tipsEl) tipsEl.open = savedTipsOpen;
+      });
+    }
+  }).mount("#hike-prep-en");
+})();
+</script>
