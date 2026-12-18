@@ -5,7 +5,7 @@ description: Links, recommendations, and things I was into at a particular momen
 nav-menu: true
 ---
 
-## Links and recommendations
+## Updates, links and recommendations
 
 A record of everything I have shared in the [Right now]({{ site.baseurl }}/about.html#right-now) section, including the latest updates that are also on the About page.
 
