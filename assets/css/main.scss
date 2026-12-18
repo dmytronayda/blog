@@ -23,6 +23,9 @@ em:lang(uk), em:lang(ru) { font-style: normal; }
 .whats-new-image { display: block; margin: .75em 0 1.1em; max-width: 17.5em; overflow: hidden; border: 1px solid _palette(border); background: _palette(border-bg); }
 .whats-new-image img { display: block; width: 100%; height: auto; cursor: zoom-in; transition: opacity .2s ease-in-out; }
 .whats-new-image img:hover { opacity: .85; }
+.right-now-images { display: flex; gap: .6em; margin: .75em 0 1.1em; }
+.right-now-images .whats-new-image { flex: 0 1 7em; min-width: 0; margin: 0; }
+.right-now-images img { aspect-ratio: 1; object-fit: cover; }
 .about-gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85em; max-width: 58em; margin: 1.5em auto 2em; }
 .about-gallery-card, .about-childhood-card { position: relative; overflow: hidden; margin: 0; border: 1px solid _palette(border); background: _palette(border-bg); }
 .about-gallery-card { min-height: 12em; aspect-ratio: 1.25; }

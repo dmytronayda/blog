@@ -9,6 +9,23 @@ nav-menu: true
 
 A record of everything I have shared in the [Right now]({{ site.baseurl }}/about.html#right-now) section, including the latest updates that are also on the About page.
 
+### December 2026
+
+- 🎨 Made my very own llama design for a bowl at [Paint Your Style in Munich](https://paintyourstyle.eu/category/muenchen-city/). 🦙
+  <figure class="whats-new-image">
+    <img src="{{ site.baseurl }}/assets/images/whats-new/2026-12-llama-bowl.jpg" alt="A hand-painted llama on a ceramic bowl" onclick="openLightbox(this.src)" />
+  </figure>
+- 🫰 Slowly falling for my girlfriend Irynka: she gets me great gifts and entertains me with her Christmas cookie baking.
+  <figure class="whats-new-image">
+    <img src="{{ site.baseurl }}/assets/images/whats-new/2026-12-christmas-gift.jpg" alt="A Christmas gift from Irynka" onclick="openLightbox(this.src)" />
+  </figure>
+  <figure class="whats-new-image">
+    <img src="{{ site.baseurl }}/assets/images/whats-new/2026-12-cookie-baking.jpg" alt="Decorating Christmas cookies" onclick="openLightbox(this.src)" />
+  </figure>
+  <figure class="whats-new-image">
+    <img src="{{ site.baseurl }}/assets/images/whats-new/2026-12-christmas-cookies.jpg" alt="A plate of homemade Christmas cookies" onclick="openLightbox(this.src)" />
+  </figure>
+
 ### November 2026
 
 - 🥾 [Hiked to Entenlochklamm]({{ site.baseurl }}/2026/11/18/entenlochklamm-hike-with-friends.html) and enjoyed a beautiful fall in Tirol 🇦🇹
