@@ -1,0 +1,142 @@
+---
+layout: madeira
+title: "Hiking with Dima — easy group hikes from Munich"
+description: "Weekly day hikes from Munich by car: how the day goes, what it costs, what to bring and the next dates. English speakers welcome."
+image: assets/images/hikes/group-river.jpg
+permalink: /hikes-en/
+nav-menu: false
+lang: en
+# Next hikes: add or remove a line. When the list is empty, the weekly-announcement text is shown.
+upcoming: []
+#  - date: "Sat, 10 January"
+#    route: "Route name · 10 km · 600 m"
+#    spots: "3 spots left"
+---
+
+<!-- English version of /hikes/ — keep the content in sync with it. -->
+
+<section id="banner" class="style3" style="background-image: url('/assets/images/hikes/group-river.jpg');">
+	<div class="inner">
+		<div class="lang-switch">
+			<a href="/hikes/">UA</a>
+			<span class="lang-sep">·</span>
+			<a href="/hikes-en/" class="lang-current">EN</a>
+		</div>
+		<header class="major">
+			<h1>Hiking with Dima</h1>
+		</header>
+		<div class="content">
+			<p>Easy group hikes from Munich. Every week, on Saturday or Sunday, by car from Fürstenried West. For people who hike for fun.</p>
+			<ul class="actions">
+				<li><a href="#join" class="button special scrolly">Join a hike</a></li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<div id="main" class="alt">
+
+	<section>
+		<div class="inner">
+			<header class="major">
+				<h2>A typical hike</h2>
+			</header>
+			<div class="row hikes-stats">
+				<div class="3u 6u(small)"><div class="box"><span class="hikes-stat-num">~10 km</span><span class="hikes-stat-label">Distance</span></div></div>
+				<div class="3u 6u$(small)"><div class="box"><span class="hikes-stat-num">~600 m</span><span class="hikes-stat-label">Elevation gain</span></div></div>
+				<div class="3u 6u(small)"><div class="box"><span class="hikes-stat-num">5–6 h</span><span class="hikes-stat-label">Including breaks</span></div></div>
+				<div class="3u$ 6u$(small)"><div class="box"><span class="hikes-stat-num">€15–20</span><span class="hikes-stat-label">Per person</span></div></div>
+			</div>
+			<p>You don't need to be an athlete. If you can comfortably walk around the city for 2–3 hours, you'll be fine.</p>
+		</div>
+	</section>
+
+	<section>
+		<div class="inner">
+			<header class="major">
+				<h2>How the day goes</h2>
+			</header>
+			<ul class="hikes-timeline">
+				<li><span class="t">09:00</span><span>Leave by car from Fürstenried West (parking at the U-Bahn)</span></li>
+				<li><span class="t">Drive</span><span>Off to the Alps</span></li>
+				<li><span class="t">2.5–3 h</span><span>Climb at an easy pace</span></li>
+				<li><span class="t">30–45 min</span><span>Snacks and a break at the top</span></li>
+				<li><span class="t">~2 h</span><span>Descent</span></li>
+				<li><span class="t">Finish</span><span>Back to the same place, U-Bahn Fürstenried West</span></li>
+			</ul>
+		</div>
+	</section>
+
+	<section>
+		<div class="inner">
+			<div class="row">
+				<div class="6u 12u$(small)">
+					<div class="box">
+						<h3>What it costs</h3>
+						<p><strong>€15–20 per person</strong> for fuel, parking and organising the hike. Food at a hut is optional and paid separately.</p>
+					</div>
+				</div>
+				<div class="6u$ 12u$(small)">
+					<div class="box">
+						<h3>Safety first</h3>
+						<ul class="alt">
+							<li>I always carry a first-aid kit</li>
+							<li>I lead and know the route</li>
+							<li>We go at the pace of the slowest person</li>
+							<li>Bad weather: we move the hike</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="inner">
+			<header class="major">
+				<h2>What to bring</h2>
+			</header>
+			<ul class="alt">
+				<li>Shoes with good grip; microspikes in winter</li>
+				<li>A thermos of tea, snacks and water</li>
+				<li>A warm layer and a rain jacket</li>
+			</ul>
+			<p>Full checklist: <a href="/get-ready-for-hike-en/">Get Ready for a Hike with Dima</a>.</p>
+		</div>
+	</section>
+
+	<section>
+		<div class="inner">
+			<div class="hikes-gallery">
+				<img src="/assets/images/hikes/group-rocks.jpg" alt="Four smiling hikers with trekking poles by a boulder in the mountains" loading="lazy" />
+				<img src="/assets/images/hikes/winter-trail.jpg" alt="Winter hike: Dima takes a selfie with participants on a snowy trail behind him" loading="lazy" />
+				<img src="/assets/images/hikes/alpine-meadow.jpg" alt="Four participants with arms spread wide on an alpine slope" loading="lazy" />
+			</div>
+		</div>
+	</section>
+
+	<section id="join">
+		<div class="inner">
+			<header class="major">
+				<h2>Next hikes</h2>
+			</header>
+			{% if page.upcoming and page.upcoming.size > 0 %}
+			<ul class="hikes-dates">
+				{% for hike in page.upcoming %}
+				<li><span class="d">{{ hike.date }}</span> · {{ hike.route }}{% if hike.spots %} · {{ hike.spots }}{% endif %}</li>
+				{% endfor %}
+			</ul>
+			{% else %}
+			<p>There's a hike every week: I announce the route early in the week and pick the day (Saturday or Sunday) on Thursday based on the forecast.</p>
+			{% endif %}
+			<p>Send me "HIKE" and I'll share the next date. Ukrainian and English speakers welcome.</p>
+			<ul class="actions">
+				<li><a href="https://ig.me/m/dimahikes" class="button special icon fa-instagram" target="_blank" rel="noopener noreferrer">Message on Instagram</a></li>
+				<li><a href="https://t.me/cadet93000?text=HIKE" class="button icon fa-send" target="_blank" rel="noopener noreferrer">Message on Telegram</a></li>
+			</ul>
+		</div>
+	</section>
+
+</div>
+
+{% include hikes-style.html %}
